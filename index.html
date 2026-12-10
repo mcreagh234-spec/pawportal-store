@@ -192,7 +192,7 @@ h1{font-size:2.4rem;line-height:1.05;font-weight:900;margin:10px 0 12px}
 
   <div class="sec-h">Stock up &amp; save 🎁</div>
 
-  <div class="tier" data-base="4299">
+  <div class="tier" data-base="4299" data-bundle="1">
     <div class="tier-top">
       <span class="rdo"></span>
       <div class="tier-mid"><span class="q">1 PawPortal <span class="ship-pill">FREE SHIPPING</span></span><small>1 PawPortal Cat Toy</small></div>
@@ -200,7 +200,7 @@ h1{font-size:2.4rem;line-height:1.05;font-weight:900;margin:10px 0 12px}
     </div>
   </div>
 
-  <div class="tier pop on" data-base="8170">
+  <div class="tier pop on" data-base="8170" data-bundle="2">
     <span class="pop-tag">Most popular</span>
     <div class="tier-top">
       <span class="rdo"></span>
@@ -208,13 +208,13 @@ h1{font-size:2.4rem;line-height:1.05;font-weight:900;margin:10px 0 12px}
       <div class="tier-pr"><span class="p">$81.70</span><span class="c">$171.96</span></div>
     </div>
     <div class="addons">
-      <div class="addon" data-price="295"><span class="box"></span><span class="ic">📦</span><span class="nm">Add Shipping Protection</span><span class="pr">$2.95</span></div>
-      <div class="addon" data-price="295"><span class="box"></span><span class="ic">🛡️</span><span class="nm">Add 30-Day Warranty</span><span class="pr">$2.95</span></div>
-      <div class="addon" data-price="995"><span class="box"></span><span class="ic">🎁</span><span class="nm">Add Mystery Gift</span><span class="pr">$9.95</span></div>
+      <div class="addon" data-price="295" data-addon="ship_protect"><span class="box"></span><span class="ic">📦</span><span class="nm">Add Shipping Protection</span><span class="pr">$2.95</span></div>
+      <div class="addon" data-price="295" data-addon="warranty"><span class="box"></span><span class="ic">🛡️</span><span class="nm">Add 30-Day Warranty</span><span class="pr">$2.95</span></div>
+      <div class="addon" data-price="995" data-addon="mystery"><span class="box"></span><span class="ic">🎁</span><span class="nm">Add Mystery Gift</span><span class="pr">$9.95</span></div>
     </div>
   </div>
 
-  <div class="tier" data-base="11610">
+  <div class="tier" data-base="11610" data-bundle="3">
     <div class="tier-top">
       <span class="rdo"></span>
       <div class="tier-mid"><span class="q">3 PawPortal <span class="ship-pill">FREE SHIPPING</span></span><small>Save $141.84</small></div>
@@ -324,8 +324,12 @@ tiers.forEach(tr => tr.addEventListener('click', e => {
 }));
 document.querySelectorAll('.addon').forEach(a => a.addEventListener('click', e => { e.stopPropagation(); a.classList.toggle('on'); total(); }));
 
-let n = 1;
-addBtn.addEventListener('click', () => { n++; document.getElementById('cartCount').textContent = n; });
+addBtn.addEventListener('click', () => {
+  const sel = document.querySelector('.tier.on');
+  const addons = [...sel.querySelectorAll('.addon.on')].map(a => a.dataset.addon).filter(Boolean);
+  try { localStorage.setItem('pp_cart', JSON.stringify({ bundle: sel.dataset.bundle, addons })); } catch(e) {}
+  location.href = 'checkout.html';
+});
 
 document.querySelectorAll('.faq .q').forEach(q => q.addEventListener('click', () => {
   q.classList.toggle('open');

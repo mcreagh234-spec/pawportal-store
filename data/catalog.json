@@ -1,0 +1,22 @@
+{
+  "store": {
+    "currency": "USD",
+    "support_email": "support@pawportal.store",
+    "shipping_label": "Free Shipping",
+    "shipping_eta": "5–9 business days after dispatch"
+  },
+  "product": {
+    "title": "PawPortal™ Interactive Cat Toy",
+    "image": "images/hero.jpg"
+  },
+  "bundles": {
+    "1": { "qty": 1, "label": "PawPortal Cat Toy — 1-pack", "price_cents": 4299, "compare_cents": 8598 },
+    "2": { "qty": 2, "label": "PawPortal Cat Toy — 2-pack", "price_cents": 8170, "compare_cents": 17196 },
+    "3": { "qty": 3, "label": "PawPortal Cat Toy — 3-pack", "price_cents": 11610, "compare_cents": 25794 }
+  },
+  "addons": {
+    "ship_protect": { "label": "Shipping Protection", "price_cents": 295 },
+    "warranty": { "label": "30-Day Warranty", "price_cents": 295 },
+    "mystery": { "label": "Mystery Gift", "price_cents": 995 }
+  }
+}

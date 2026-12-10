@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout — PawPortal</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://web.squarecdn.com" crossorigin>
+<link rel="preconnect" href="https://pci-connect.squareup.com" crossorigin>
+<link rel="preconnect" href="https://connect.squareup.com" crossorigin>
+<link rel="preload" as="script" href="https://web.squarecdn.com/v1/square.js" crossorigin>
+<link rel="stylesheet" href="assets/checkout.css?v=1">
+<script src="assets/checkout.js?v=1" defer></script>
+<style>.co-cards .pp{height:28px;min-width:40px;border:1px solid var(--line);border-radius:6px;background:#fff;display:inline-grid;place-items:center;font-size:.58rem;font-weight:800;padding:0 6px;color:#333}</style>
+</head>
+<body class="co-body">
+<header class="co-head">
+  <a href="index.html" class="co-back" aria-label="Back to shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></a>
+  <a href="index.html" class="brand"><img src="images/logo.jpg" alt="PawPortal"></a>
+</header>
+
+<button class="co-sum-toggle" type="button" aria-expanded="false"><span>Show order summary <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span><b class="co-total-sm"></b></button>
+
+<div class="co-wrap">
+  <main class="co-main">
+    <form id="co-form" novalidate>
+      <h2>Contact</h2>
+      <div class="f"><input id="email" name="email" type="email" autocomplete="email" placeholder=" " required><label for="email">Email</label></div>
+
+      <h2>Shipping</h2>
+      <div class="f"><select id="country" name="country" autocomplete="country" required><option value="US" selected>United States</option><option value="CA">Canada</option><option value="GB">United Kingdom</option><option value="AU">Australia</option><option value="IE">Ireland</option><option value="NZ">New Zealand</option></select><label for="country">Country/Region</label></div>
+      <div class="row2">
+        <div class="f"><input id="firstName" name="firstName" autocomplete="given-name" placeholder=" " required><label for="firstName">First name</label></div>
+        <div class="f"><input id="lastName" name="lastName" autocomplete="family-name" placeholder=" " required><label for="lastName">Last name</label></div>
+      </div>
+      <div class="f"><input id="line1" name="line1" autocomplete="address-line1" placeholder=" " required><label for="line1">Address</label></div>
+      <div class="f"><input id="line2" name="line2" autocomplete="address-line2" placeholder=" "><label for="line2">Apartment, suite, etc. (optional)</label></div>
+      <div class="row3">
+        <div class="f"><input id="city" name="city" autocomplete="address-level2" placeholder=" " required><label for="city">City</label></div>
+        <div class="f" id="state-wrap"></div>
+        <div class="f"><input id="zip" name="zip" autocomplete="postal-code" placeholder=" " required><label for="zip">ZIP</label></div>
+      </div>
+      <div class="f"><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder=" "><label for="phone">Phone (for delivery updates, optional)</label></div>
+
+      <h2>Shipping method</h2>
+      <div class="co-ships" role="radiogroup" aria-label="Shipping method"></div>
+
+      <h2>Payment</h2>
+      <p class="co-sub">All transactions are secure and encrypted.</p>
+      <div class="co-pay">
+        <div class="co-pay-head">
+          <span class="lbl"><span class="dot"></span>Credit card</span>
+          <span class="co-cards"><span class="pp" style="color:#1a1f71">VISA</span><span class="pp" style="color:#eb001b">MC</span><span class="pp" style="color:#016fd0">AMEX</span><span class="pp">DISC</span></span>
+        </div>
+        <div class="co-pay-body"><div id="card-container"><p class="co-loading">Secure card form loading…</p></div></div>
+      </div>
+
+      <div class="co-error" role="alert" hidden></div>
+      <button class="co-btn" id="pay-btn" type="submit" disabled>Pay now</button>
+      <p class="co-secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Payments are processed securely by Square. We never see or store your card number.</p>
+    </form>
+  </main>
+
+  <aside class="co-side" aria-label="Order summary">
+    <div class="co-lines"></div>
+    <div class="co-totals">
+      <div><span>Subtotal</span><span class="co-sub-v"></span></div>
+      <div><span class="co-ship-lbl">Shipping</span><span class="co-ship-v"></span></div>
+      <div class="co-grand"><span>Total</span><span><b class="co-total"></b></span></div>
+      <p class="co-tax">Free worldwide shipping · secure checkout</p>
+    </div>
+  </aside>
+</div>
+
+<div class="co-empty" hidden><p>Your cart is empty.</p><a class="co-btn" href="index.html" style="max-width:260px;margin:16px auto 0">Continue shopping</a></div>
+<div class="co-overlay" hidden><div><span class="spin"></span><p>Processing your payment…</p></div></div>
+<footer class="co-foot">
+  <a href="#">Shipping policy</a><a href="#">Returns</a><a href="#">Privacy</a><a href="#">Terms</a><a href="mailto:support@pawportal.store">Contact</a>
+</footer>
+</body></html>
