@@ -125,7 +125,7 @@
       $('#pay-btn').disabled = false;
     } catch (e) {
       console.error(e);
-      $('#card-container').innerHTML = '<div class="co-card-ph"><span>Card number</span><span>MM/YY</span><span>CVV</span><span>ZIP</span></div><p class="co-loading">The secure card form will load here once the payment connection is ready.</p>';
+      $('#card-container').innerHTML = '<div class="co-card-ph"><span>Card number</span><span>MM/YY</span><span>CVV</span><span>ZIP</span></div><p class="co-loading">The secure Square card field loads here on the live site.</p>';
     }
   }
 

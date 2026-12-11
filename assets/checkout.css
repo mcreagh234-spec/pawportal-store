@@ -44,8 +44,10 @@ body{font-family:var(--font)}
 #card-container{min-height:48px}
 .co-loading{color:var(--muted);font-size:.9rem;margin:10px 0;text-align:center}
 @media(max-width:400px){.co-cards img{height:26px;width:36px}.co-pay-head .lbl{font-size:.95rem}}
-.co-card-ph{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted)}
-.co-card-ph span{border:1px dashed var(--line);border-radius:8px;padding:10px 14px;font-size:.85rem}
+.co-card-ph{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:10px;padding:16px 14px;background:#fff;color:var(--muted)}
+.co-card-ph span:first-child{flex:1}
+.co-card-ph span{font-size:.92rem}
+.co-card-ph span+span{opacity:.6;font-size:.84rem}
 .co-error{background:#fdecea;color:#b02a20;border:1px solid #f3c6c2;border-radius:10px;padding:12px 14px;margin:14px 0;font-weight:600}
 .co-btn{display:block;width:100%;background:var(--brand);color:#fff;border:0;border-radius:12px;padding:17px;font-size:1.15rem;font-weight:800;cursor:pointer;margin-top:16px}
 .co-btn:hover:not(:disabled){background:var(--brand-d)}
